@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Aprender IR - Climatización</title>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <link rel="stylesheet" type="text/css" href="style.css">
+  </head>
+
+  <body>
+    <div class="topnav">
+      <h1>Aprender Código IR <small style="font-size:0.6em">- Climatización</small></h1>
+      <nav style="float:right;">
+        <a href="index.html">Volver al panel</a>
+      </nav>
+    </div>
+
+    <div class="content" style="max-width:900px;margin:20px auto;">
+      <div class="card">
+        <h2>Aprender código del aire acondicionado</h2>
+        <p>En esta pantalla puedes pedir al dispositivo que entre en modo aprendizaje para un botón concreto. El ESP leerá la señal IR y guardará el código en Firebase; cuando termine, el ESP borrará automáticamente el modo de aprendizaje.</p>
+
+        <div style="margin-top:12px;">
+          <p>Estado actual: <span id="learning-mode-status">nada</span></p>
+
+          <div style="margin-top:8px;">
+            <button id="learn-poweron-btn">Aprender Power ON</button>
+            <button id="learn-poweroff-btn">Aprender Power OFF</button>
+          </div>
+
+          <div style="margin-top:8px;">
+            <button id="learn-tempup-btn">Aprender Temp +</button>
+            <button id="learn-tempdown-btn">Aprender Temp -</button>
+          </div>
+
+          <div style="margin-top:8px;">
+            <button id="learn-cancel-btn" style="background:#f5c6cb;">Cancelar aprendizaje</button>
+          </div>
+
+          <p style="font-size:0.9em;color:#555;margin-top:12px;">
+            Al pulsar un botón se escribirá el valor en <code>UsersData/{uid}/acControl/learningMode</code>.
+            Cuando el ESP reciba el código, borrará ese valor y los botones volverán a habilitarse.
+          </p>
+        </div>
+      </div>
+
+      <div style="margin-top:20px;">
+        <p><a href="index.html">← Volver</a></p>
+      </div>
+    </div>
+
+    <script type="module" src="scripts/learning.js"></script>
+    <script type="module" src="scripts/auth.js"></script>
+  </body>
+</html>
